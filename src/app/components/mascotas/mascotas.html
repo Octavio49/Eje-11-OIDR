@@ -1,0 +1,67 @@
+<div class="container">
+    <h1>CRUD Mascota</h1>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Registro de mascotas</h5>
+            <form>
+                <input type="hidden" id="idMascota" />
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" [(ngModel)]="mascota.nombre" name="nombre"
+                        placeholder="Nombre de la mascota" aria-describedby="nombreHelp">
+                    <div id="nombreHelp" class="form-text">Ingrese el nombre de la mascota.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="edad" class="form-label">Edad</label>
+                    <input type="number" class="form-control" id="edad" [(ngModel)]="mascota.edad" name="edad"
+                        placeholder="Edad" aria-describedby="edadHelp">
+                    <div id="edadHelp" class="form-text">Ingrese la edad de la mascota.</div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn" [class.btn-success]="!enEdicion" [class.btn-warning]="enEdicion"
+                        (click)="guardar()">
+                        {{ enEdicion ? 'Actualizar' : 'Guardar' }}
+                    </button>
+                    @if(enEdicion){
+                    <button type="button" class="btn btn-secondary" (click)="limpiar()">
+                        Cancelar
+                    </button>
+                    }
+                </div>
+            </form>
+
+            <br>
+            <h2>Listado de mascotas</h2>
+            <table class="table table-hover table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Edad</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (mascota of mascotas; track mascota.id){
+                    <tr>
+                        <th scope="row">{{ mascota.id }}</th>
+                        <td>{{ mascota.nombre }}</td>
+                        <td>{{ mascota.edad }}</td>
+                        <td>
+                            <button type="button" class="btn btn-primary btn-sm me-2"
+                                (click)="editar(mascota)">Editar</button>
+                            <button type="button" class="btn btn-danger btn-sm"
+                                (click)="eliminar(mascota.id)">Eliminar</button>
+                        </td>
+                    </tr>
+                    }
+                    @if(mascotas.length === 0){
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No hay mascotas registradas.</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
